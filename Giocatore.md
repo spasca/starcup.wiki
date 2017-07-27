@@ -37,3 +37,49 @@ CREATE TABLE `giocatore` (
 1. Sesso dovrà essere meglio di tipo ENUM('maschile', 'femminile')
 2. L'engine andrà cambiato in INNODB che gestisce l'integrità con chiavi esterne
 3. Modifica proposta: `CodSquadra` int(11) NOT NULL ==> diventa `CodSquadra` int(11) NOT NULL REFERENCES Squadra(IdSquadra) ON DELETE RESTRICT ON UPDATE CASCADE
+
+# Web API methods
+
+Metodi proposti, vista l'esperienza dell'anno scorso
+
+-  `GET /squadre/{id-squadra}/giocatori`
+
+   Restituisce tutti i giocatori di quella squadra..
+
+   `SELECT * FROM Giocatore WHERE CodSquadra = $id_squadra`
+
+-  `PUT /giocatori/{id-giocatore}/foto-tessera`
+
+   Aggiorna la foto tessera di quel giocatore.
+
+   `UPDATE Giocatore SET Foto = "' . $nome_file . '" WHERE IdGiocatore = `	
+		
+-  `PUT /giocatori/{id-giocatore}/foto-documento`
+
+   Aggiorna la foto del documento di quel giocatore.
+
+   `UPDATE Giocatore SET Documento = "' . $nome_file . '" WHERE IdGiocatore =`
+		
+-  `PUT /giocatori/{id-giocatore}/maglia`
+
+   Aggiorna la maglia (il numero) di quel giocatore.
+
+   `UPDATE Giocatore
+			SET Maglia=" . $maglia . "
+			WHERE IdGiocatore=" . $idgiocatore . ";`
+	
+-  `PUT /giocatori/{id-giocatore}/`
+
+   Aggiorna completamente i dati di un giocatore.
+
+   `UPDATE Giocatore
+			SET Nome='" . $nome . "', Cognome='" . $cognome . "', Sesso='" . $sesso . "', LuogoNascita='" . $luogonascita . "',
+			  DataNascita='" . $datanascita . "', Indirizzo='" . $indirizzo . "', Email='" . $email . "'
+			WHERE IdGiocatore=" . $idgiocatore . "; "`
+	
+-  `DELETE	/giocatori/{id-giocatore}/`
+
+   Cancella quel giocatore.
+
+   `DELETE FROM Giocatore WHERE IdGiocatore = " . $idgiocatore`
+		
