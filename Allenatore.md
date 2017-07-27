@@ -41,3 +41,24 @@ Ad oggi è creato così:
 2. L'engine andrà cambiato in INNODB che gestisce l'integrità con chiavi esterne
 3. Modifica proposta: `CodSquadra` int(11) NOT NULL ==> diventa `CodSquadra` int(11) NOT NULL REFERENCES Squadra(IdSquadra) ON DELETE RESTRICT ON UPDATE CASCADE
 
+# Web API methods
+
+
+-  `GET /squadre/{id-squadra}/allenatori `
+		SELECT * FROM Allenatore WHERE CodSquadra = $id_squadra
+
+-  `PUT /allenatori/{id-allenatore}/foto-tessera `
+		UPDATE Allenatore SET Foto = "' . $nome_file . '" WHERE IdAllenatore =
+
+-  `PUT /allenatori/{id-allenatore}/foto-documento `
+		UPDATE Allenatore SET Documento = "' . $nome_file . '" WHERE IdAllenatore =
+
+-  `PUT /allenatori/{id-allenatore} `
+		UPDATE Allenatore
+			SET CodPatentino='" . $codpatentino . "', Nome='" . $nome . "', Cognome='" . $cognome . "', Sesso='" . $sesso . "', LuogoNascita='" . $luogonascita . "',
+			  DataNascita='" . $datanascita . "', Telefono='" . $telefono . "', Email='" . $email . "'
+			WHERE IdAllenatore=" . $idallenatore . "; 
+	
+-  `DELETE	/allenatori/{id-allenatore}  `
+		DELETE FROM Allenatore WHERE IdAllenatore = " . $idallenatore
+	
