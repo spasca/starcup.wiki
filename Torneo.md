@@ -1,3 +1,6 @@
+Entità del database, Risorsa per WEBAPi, Classe Java/PHP
+
+
 # PUT /tornei
     INSERT INTO Torneo (NomeTorneo, Tipologia, Fase, Stemma, Colore) VALUES (?, ?, ?, ?, ?)
 	
