@@ -49,20 +49,30 @@ Metodi proposti, vista l'esperienza dell'anno scorso
 
    Restituisce tutti gli allenatori di quella squadra.
 
-   Query usata: SELECT * FROM Allenatore WHERE CodSquadra = $id_squadra
+   Query usata: `SELECT * FROM Allenatore WHERE CodSquadra = $id_squadra`
 
 -  `PUT /allenatori/{id-allenatore}/foto-tessera `
-		UPDATE Allenatore SET Foto = "' . $nome_file . '" WHERE IdAllenatore =
+
+   Aggiunge o aggiorna la foto tessera dell'allenatore.	
+
+   Query usata: `UPDATE Allenatore SET Foto = "' . $nome_file . '" WHERE IdAllenatore = ..`
 
 -  `PUT /allenatori/{id-allenatore}/foto-documento `
-		UPDATE Allenatore SET Documento = "' . $nome_file . '" WHERE IdAllenatore =
+
+   Aggiunge o aggiorna la foto del documento dell'allenatore.	
+
+   Query usata: `UPDATE Allenatore SET Documento = "' . $nome_file . '" WHERE IdAllenatore =
 
 -  `PUT /allenatori/{id-allenatore} `
-		UPDATE Allenatore
-			SET CodPatentino='" . $codpatentino . "', Nome='" . $nome . "', Cognome='" . $cognome . "', Sesso='" . $sesso . "', LuogoNascita='" . $luogonascita . "',
+
+   Modifica un allenatore già esistente		
+
+   QUery usata: `UPDATE Allenatore SET CodPatentino='" . $codpatentino . "', Nome='" . $nome . "', Cognome='" . $cognome . "', Sesso='" . $sesso . "', LuogoNascita='" . $luogonascita . "',
 			  DataNascita='" . $datanascita . "', Telefono='" . $telefono . "', Email='" . $email . "'
-			WHERE IdAllenatore=" . $idallenatore . "; 
+			WHERE IdAllenatore=" . $idallenatore . "; `
 	
--  `DELETE	/allenatori/{id-allenatore}  `
-		DELETE FROM Allenatore WHERE IdAllenatore = " . $idallenatore
-	
+-  `DELETE	/allenatori/{id-allenatore}`
+
+   Cancella un allenatore esistente.
+
+    Query usata: `DELETE FROM Allenatore WHERE IdAllenatore = " . $idallenatore`
