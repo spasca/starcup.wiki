@@ -1,16 +1,16 @@
 Entità che comprende:
-- IdAllenatore: progressivo dell'allenatore
-- Nome
-- Cognome
-- Sesso: ad oggi è solo testo, ma dovrebbe essere `ENUM('maschile', 'femminile')
-- LuogoNascita: semplice testo
-- DataNascita:
+- `IdAllenatore`: progressivo dell'allenatore
+- `Nome`
+- `Cognome`
+- `Sesso`: ad oggi è solo testo, ma dovrebbe essere `ENUM('maschile', 'femminile')
+- `LuogoNascita`: semplice testo
+- `DataNascita`:
 - `Email` text NOT NULL,
 - `Telefono` text NOT NULL,
 - `CodSquadra` int(11) NOT NULL REFERENCES squadra(IdSquadra) 
 - `Foto` text,
 - `Documento` text,
-- CodPatentino: stringa alfanumerica che corrisponde al tesserino del corso Alleducatori
+- `CodPatentino`: stringa alfanumerica che corrisponde al tesserino del corso Alleducatori
 
 DATABASE:
 
