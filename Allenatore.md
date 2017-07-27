@@ -43,9 +43,13 @@ Ad oggi è creato così:
 
 # Web API methods
 
+Metodi proposti, vista l'esperienza dell'anno scorso
 
 -  `GET /squadre/{id-squadra}/allenatori `
-		SELECT * FROM Allenatore WHERE CodSquadra = $id_squadra
+
+   Restituisce tutti gli allenatori di quella squadra.
+
+   Query usata: SELECT * FROM Allenatore WHERE CodSquadra = $id_squadra
 
 -  `PUT /allenatori/{id-allenatore}/foto-tessera `
 		UPDATE Allenatore SET Foto = "' . $nome_file . '" WHERE IdAllenatore =
