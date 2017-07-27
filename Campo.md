@@ -22,3 +22,13 @@ CREATE TABLE `campo` (
   `GPSLat` decimal(10,0) NOT NULL,
   `GPSLon` decimal(10,0) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+# Web API methods
+
+L'anno scorso non avevamo metodi specifici sui campi, perché erano statici dall'inizio.
+
+Eventualmente si potrebbe prevedere:
+
+-  `GET /campi `
+
+   Restituisce tutti i campi di gioco.
