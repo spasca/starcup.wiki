@@ -12,7 +12,7 @@ Entità che comprende:
 - `Documento` text,
 - `CodPatentino`: stringa alfanumerica che corrisponde al tesserino del corso Alleducatori
 
-![ATTENZIONE:](http://africawaterweek.com/5th/wp-content/uploads/2014/03/Signal_attention.png) La relazione con la tabella squadre è 1 a molti, ma sarebbe meglio molti a molti, considerando che se uno è allenatore di più squadre, allora fino ad oggi si creavano due istanze identiche con codice squadra diverso ... poco elegante!!!
+![ATTENZIONE:](http://africawaterweek.com/5th/wp-content/uploads/2014/03/Signal_attention.png). La relazione con la tabella squadre è 1 a molti, ma sarebbe meglio molti a molti, considerando che se uno è allenatore di più squadre, allora fino ad oggi si creavano due istanze identiche con codice squadra diverso ... poco elegante!!!
 Meglio definire tutte le persone in un'unica entità e fare la tabella di collegamento Allenatore che diventa assegnazione di ruoli?
 
 # Database entity
