@@ -12,22 +12,24 @@ Entità che comprende:
 - `Documento` text,
 - `CodPatentino`: stringa alfanumerica che corrisponde al tesserino del corso Alleducatori
 
-DATABASE:
+# Database entity
 
-`    CREATE TABLE `allenatore` (`
-   ``IdAllenatore` int(11) NOT NULL,`
-   ``Nome` text NOT NULL,`
-   ``Cognome` text NOT NULL,`
-   ``Sesso` text NOT NULL,     ==>  dovrebbe essere `ENUM('maschile', 'femminile')`
-   ``LuogoNascita` text NOT NULL,`
-   ``DataNascita` date DEFAULT NULL,`
-   ``Email` text NOT NULL,`
-   ``Telefono` text NOT NULL,`
-   ``CodSquadra` int(11) NOT NULL REFERENCES squadra(IdSquadra) `
-   ``Foto` text,`
-   ``Documento` text,`
-   ``CodPatentino` text`
-    `) ENGINE=INNODB DEFAULT CHARSET=utf8;`
+Ad oggi è creato così:
+
+> CREATE TABLE `allenatore` (
+>   `IdAllenatore` int(11) NOT NULL,
+>   `Nome` text NOT NULL,
+>   `Cognome` text NOT NULL,
+>   `Sesso` text NOT NULL,
+>   `LuogoNascita` text NOT NULL,
+>   `DataNascita` date DEFAULT NULL,
+>   `Email` text NOT NULL,
+>   `Telefono` text NOT NULL,
+>   `CodSquadra` int(11) NOT NULL,
+>   `Foto` text,
+>   `Documento` text,
+>   `CodPatentino` text
+> ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 ==> va modificato a INNODB che gestisce le chiavi esterne
 
