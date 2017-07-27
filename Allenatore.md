@@ -36,7 +36,7 @@ Ad oggi è creato così:
 >   `CodPatentino` text
 > ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
-Modifiche da fare:
+## Modifiche proposte 
 1. Sesso dovrà essere meglio di tipo ENUM('maschile', 'femminile')
 2. L'engine andrà cambiato in INNODB che gestisce l'integrità con chiavi esterne
 3. Modifica proposta: `CodSquadra` int(11) NOT NULL ==> diventa `CodSquadra` int(11) NOT NULL REFERENCES Squadra(IdSquadra) ON DELETE RESTRICT ON UPDATE CASCADE
