@@ -51,6 +51,11 @@ Metodi proposti, vista l'esperienza dell'anno scorso
 
    Query usata: `SELECT * FROM Allenatore WHERE CodSquadra = $id_squadra`
 
+-  `POST /squadre/{id-squadra}/allenatori `
+
+   Aggiunge un allenatore a quella squadra. **Non prevediamo un inserimento generico?? Magari fornendo il codice squadra??
+ ma sembrerebbe fuori dallo schema...**
+
 -  `PUT /allenatori/{id-allenatore}/foto-tessera `
 
    Aggiunge o aggiorna la foto tessera dell'allenatore.	
