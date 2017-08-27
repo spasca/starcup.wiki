@@ -271,7 +271,11 @@ Aggiorna un certo goal
 * `public Goal insertGoal(Goal nuovoGoal) throws StarcupException`
 Inserisce un goal, restituendo il goal con l'id creato
 
+* `public Punteggio getPunteggioSquadrainGironeTorneo(int idsquadra, int idtorneo, char girone) throws StarcupException`
+Restituisce il punteggio di una certa squadra in un certo girone di un torneo
 
+* `public Classifica getaGironeTorneoClassifica(int idtorneo, char girone) throws StarcupException`
+Restituisce la classifica di un certo girone di un torneo
 
 
 # Databean.Squadra
@@ -292,6 +296,15 @@ Restituisce tutte le squadre di un certo sesso
 
 * `public List<Squadre> getUtenteSquadre(int idutente) throws StarcupException`
 Restituisce tutte le squadre di un certo utente
+
+* `public List<Squadre> getTorneoSquadre(int idtorneo) throws StarcupException`
+Restituisce tutte le squadre di un certo torneo
+
+* `public List<Squadre> getTorneoAssegnabiliSquadre(int idtorneo) throws StarcupException`
+Restituisce tutte le squadre ancora assegnabili ad un certo torneo (non assegnate già ad un girone o posizione di quel torneo di quella fase: cerca tra tutte le squadre di quel sesso, non già assegnate)
+
+* `public List<Squadre> getTorneoGironeSquadre(int idtorneo, char girone) throws StarcupException`
+Restituisce tutte le squadre inserite nel girone di un certo torneo
 
 * `public void deleteSquadra(int idsquadra) throws StarcupException`
 Cancella una squadra: a cascata deve cancellare i ruoli relativi assegnati (Giocatori, Referente, Allenatori) solo il ruolo
@@ -346,7 +359,7 @@ Restituisce tutte le partite registrate nel sistema
 * `public List<Partita> getSquadraPartite(int idsquadra) throws StarcupException`
 Restituisce tutte le partite di una certa squadra
 
-* `public List<Partita> getCriteriaPartite(int idcampo, int idarbitro, int idsquadraA, int idsquadraB, int stato, int idtorneo, int posizione, Date dataA, Date dataB, Time oraA, Time oraB, Boolean nascosta) throws StarcupException`
+* `public List<Partita> getCriteriaPartite(int idcampo, int idarbitro, int idsquadraA, int idsquadraB, int stato, int idtorneo, char girone, Date dataA, Date dataB, Time oraA, Time oraB, Boolean nascosta) throws StarcupException`
 Restituisce tutte le partite che seguono un certo criterio (se il criterio è 0 o NULL non è selezionato):
     * `idcampo`: se diverso da 0, seleziona le partite su un certo campo
     * `idarbitro`: se diverso da 0, seleziona le partite arbitrate da lui
@@ -354,16 +367,12 @@ Restituisce tutte le partite che seguono un certo criterio (se il criterio è 0 
     * `idsquadraB`: se diverso da 0, seleziona le partite tra squadraA e squadraB (non importa l'ordine)
     * `stato`: se diverso da 0, seleziona le partite in un certo stato
     * `idtorneo`: se diverso da 0, seleziona le partite di un certo torneo
-    * `posizione`: se diverso da 0 e idtorneo è diverso da 0, seleziona le partite di un certo girone/posizione nel torneo
+    * `girone`: se diverso da 0 e idtorneo è diverso da 0, seleziona le partite di un certo girone/posizione nel torneo
     * `dateA`: se diverso da NULL, seleziona le partite da una certa data
     * `dateB`: se diverso da NULL, seleziona le partite entro un certa data (per selezionare la partita in una sola data mettere la stessa in A e B
     * `timeA`: se diverso da NULL, seleziona le partite da una certa ora (del giorno corrente se dateA e dateB sono NULL)
     * `timeA`: se diverso da NULL, seleziona le partite entro una certa ora (del giorno corrente se dateA e dateB sono NULL)
     * `nascosta`: se diverso da NULL, seleziona le partite in quello stato
-
-
-
-
 
 * `public void swapSquadrePartita(int idpartita) throws StarcupException`
 Scambia l'ordine delle due squadra di una partita 
@@ -376,6 +385,51 @@ Aggiorna una certa partita
 
 * `public Partita insertPartita(Partita nuovaPartita) throws StarcupException`
 Inserisce una partita, restituendo la partita con l'id creato
+
+
+
+
+# Databean.Posizione
+
+Metodi:
+
+* `public Posizione getPosizione (int idposizione) throws StarcupException`
+Restituisce una posizione
+
+* `public List<Posizione> getPosizioni() throws StarcupException`
+Restituisce tutte le posizioni registrati nel sistema
+
+* `public void deletePosizione(int idposizione) throws StarcupException`
+Cancella una posizione
+
+* `public void updatePosizione (Posizione aggPosizione) throws StarcupException`
+Aggiorna una certa posizione 
+
+* `public Posizione insertPosizione(Posizione nuovaPosizione) throws StarcupException`
+Inserisce una posizione, restituendo la posizione con l'id creato
+
+
+
+
+
+# Databean.Torneo
+
+Metodi:
+
+* `public Torneo getTorneo (int idtorneo) throws StarcupException`
+Restituisce un torneo
+
+* `public List<Torneo> getTornei() throws StarcupException`
+Restituisce tutti i tornei registrati nel sistema
+
+* `public void deleteTorneo(int idtorneo) throws StarcupException`
+Cancella un torneo
+
+* `public void updateTorneo (Torneo aggTorneo) throws StarcupException`
+Aggiorna un certo torneo 
+
+* `public Torneo insertTorneo(Torneo nuovoTorneo) throws StarcupException`
+Inserisce un torneo, restituendo il torneo con l'id creato
 
 
 
