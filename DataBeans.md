@@ -14,29 +14,26 @@ Restituisce tutte le persone inserite nel sistema
 * `public List<Persona> getSquadraPersone(int idsquadra) throws StarcupException`
 Restituisce tutte le persone (allenatori, referente, gicoatori, utente) legate a quella squadra
 
-* `public Allenatore getPersona(int idpersona) throws StarcupException`
+* `public Persona getPersona(int idpersona) throws StarcupException`
 Restituisce una persona
 
 * `public void deletePersona(int persona) throws StarcupException`
 Cancella una certa persona (cancella a cascata tutte le eventuali cariche e ruoli di quella persona)
 
-* `public void deleteSquadraAllenatori(int idsquadra) throws StarcupException`
-Cancella tutti gli allenatori di una squadra (non cancellando la sua entry in Persona)
+* `public void deleteSquadraPersone(int idsquadra) throws StarcupException`
+Cancella tutte le persone (allenatori, referente, giocatori, MA NON L'utente) legate a quella squadra
 
-* `public void updateAllenatore(Allenatore nuovoAllenatore) throws StarcupException`
-Aggiorna un certo allenatore 
+* `public void updatePersona(Persona pers) throws StarcupException`
+Aggiorna una certa persona 
 
-* `public void insertSquadraAllenatoreByPersona(int idpersona, int idsquadra) throws StarcupException`
-Inserisce un certo allenatore (data già una persona inserita)
+* `public int insertPersona(Persona) throws StarcupException`
+Inserisce una nuova persona , restituendone il codice
 
-* `public void insertSquadraAllenatore(Allenatore nuovoAllenatore, int idsquadra) throws StarcupException`
-Inserisce un certo allenatore (creando anche una nuova persona)
+* `public void updatePersonaFototessera(int idpersona) throws StarcupException`
+Modifica la foto tessera di una persona
 
-* `public void updateAllenatoreFototessera(int idruoloinsquadra) throws StarcupException`
-Modifica la foto tessera di un certo allenatore (usare il metodo di Persona)
-
-* `public void updateAllenatoreDocumento(int idruoloinsquadra) throws StarcupException`
-Modifica la foto documento di un certo allenatore (usare il metodo di Persona)
+* `public void updatePersonaDocumento(int idpersona) throws StarcupException`
+Modifica la foto documento di una persona
 
 
 
@@ -63,14 +60,146 @@ Cancella tutti gli allenatori di una squadra (non cancellando la sua entry in Pe
 * `public void updateAllenatore(Allenatore nuovoAllenatore) throws StarcupException`
 Aggiorna un certo allenatore 
 
-* `public void insertSquadraAllenatoreByPersona(int idpersona, int idsquadra) throws StarcupException`
-Inserisce un certo allenatore (data già una persona inserita)
+* `public int insertSquadraAllenatoreByPersona(int idpersona, int idsquadra) throws StarcupException`
+Inserisce un certo allenatore (data già una persona inserita) restituendone il codice
 
-* `public void insertSquadraAllenatore(Allenatore nuovoAllenatore, int idsquadra) throws StarcupException`
-Inserisce un certo allenatore (creando anche una nuova persona)
+* `public int insertSquadraAllenatore(Allenatore nuovoAllenatore, int idsquadra) throws StarcupException`
+Inserisce un certo allenatore (creando anche una nuova persona) restituendone il codice
 
 * `public void updateAllenatoreFototessera(int idruoloinsquadra) throws StarcupException`
 Modifica la foto tessera di un certo allenatore (usare il metodo di Persona)
 
 * `public void updateAllenatoreDocumento(int idruoloinsquadra) throws StarcupException`
 Modifica la foto documento di un certo allenatore (usare il metodo di Persona)
+
+
+# Databean.Giocatore
+
+I dati dei giocatori si trovano nelle tabelle RuoloInSquadra e Persona
+
+* `public Giocatore getGiocatore(int idruoloinsquadra) throws StarcupException`
+Restituisce un giocatore
+
+* `public List<Giocatori> getGiocatori() throws StarcupException`
+Restituisce tutti i giocatori registrati nel sistema
+
+* `public List<Giocatori> getSquadraGiocatori(int idsquadra) throws StarcupException`
+Restituisce tutti i giocatori di una certa squadra
+
+* `public void deleteGiocatore(int idruoloinsquadra) throws StarcupException`
+Cancella un certo giocatore (non cancellando la sua entry in Persona)
+
+* `public void deleteSquadraGiocatori(int idsquadra) throws StarcupException`
+Cancella tutti i giocatori di una squadra (non cancellando le loro entry in Persona)
+
+* `public void updateGiocatore(Giocatore aggGiocatore) throws StarcupException`
+Aggiorna un certo giocatore
+
+* `public int insertSquadraGiocatoreByPersona(int idpersona, int idsquadra) throws StarcupException`
+Inserisce un certo giocatore (data già una persona inserita), restituendone l'id
+
+* `public int insertSquadraGiocatore(Giocatore nuovoGiocatore, int idsquadra) throws StarcupException`
+Inserisce un certo giocatore (creando anche una nuova persona) restituisce l'id creato
+
+* `public void updateGiocatoreFototessera(int idruoloinsquadra) throws StarcupException`
+Modifica la foto tessera di un certo giocatore (usare il metodo di Persona)
+
+* `public void updateGiocatoreDocumento(int idruoloinsquadra) throws StarcupException`
+Modifica la foto documento di un certo giocatore (usare il metodo di Persona)
+
+
+
+# Databean.Referente 
+
+I dati dei referenti si trovano nelle tabelle RuoloInSquadra e Persona
+
+* `public Referente getReferente(int idruoloinsquadra) throws StarcupException`
+Restituisce un referente 
+
+* `public List<Referente> getReferenti() throws StarcupException`
+Restituisce tutti i referenti registrati nel sistema
+
+* `public Referente getSquadraReferente(int idsquadra) throws StarcupException`
+Restituisce il referente di una certa squadra
+
+* `public void deleteReferente(int idruoloinsquadra) throws StarcupException`
+Cancella un certo referente (non cancellando la sua entry in Persona)
+
+* `public void deleteSquadraReferente(int idsquadra) throws StarcupException`
+Cancella il referente data la squadra (non cancellando la sua entry in Persona)
+
+* `public void updateReferente(Referente aggReferente) throws StarcupException`
+Aggiorna un certo referente
+
+* `public int insertSquadraReferenteByPersona(int idpersona, int idsquadra) throws StarcupException`
+Inserisce il referente (data già una persona inserita), restituendone l'id
+
+* `public int insertSquadraReferente(Referente nuovoReferente, int idsquadra) throws StarcupException`
+Inserisce il referente (creando anche una nuova persona) restituisce l'id creato
+
+* `public void updateReferenteFototessera(int idruoloinsquadra) throws StarcupException`
+Modifica la foto tessera del referente (usare il metodo di Persona)
+
+* `public void updateGiocatoreDocumento(int idruoloinsquadra) throws StarcupException`
+Modifica la foto documento del referente (usare il metodo di Persona)
+
+
+
+# Databean.Arbitro
+
+I dati degli arbitri si trovano nelle tabelle Arbitro e Persona
+
+* `public Arbitro getArbitro(int idarbitro) throws StarcupException`
+Restituisce un arbitro
+
+* `public List<Arbitro> getArbitri() throws StarcupException`
+Restituisce tutti gli arbitri registrati nel sistema
+
+* `public void deleteArbitro(int idarbitro) throws StarcupException`
+Cancella un certo arbitro (non cancellando la sua entry in Persona)
+
+* `public void updateArbitro(Arbitro aggArbitro) throws StarcupException`
+Aggiorna un certo arbitro
+
+* `public int insertArbitroByPersona(int idpersona) throws StarcupException`
+Inserisce l'arbitro (data già una persona inserita), restituendone l'id
+
+* `public int insertArbitro(Arbitro nuovoArbitro) throws StarcupException`
+Inserisce l'arbitro (creando anche una nuova persona) restituisce l'id creato
+
+* `public void updateArbitroFototessera(int idarbitro) throws StarcupException`
+Modifica la foto tessera dell'arbitro (usare il metodo di Persona)
+
+* `public void updateArbitroDocumento(int idarbitro) throws StarcupException`
+Modifica la foto documento dell'arbitro (usare il metodo di Persona)
+
+
+# Databean.Utente
+
+I dati degli utenti si trovano nelle tabelle Utente e Persona
+
+* `public Utente getUtente(int idutente) throws StarcupException`
+Restituisce un utente
+
+* `public List<Utente> getUtenti() throws StarcupException`
+Restituisce tutti gli utenti registrati nel sistema
+
+* `public void deleteUtente(int idutente) throws StarcupException`
+Cancella un certo utente (non cancellando la sua entry in Persona)
+
+* `public void updateUtente(Utente aggUtente) throws StarcupException`
+Aggiorna un certo utente
+
+* `public int insertUtenteByPersona(int idpersona) throws StarcupException`
+Inserisce un utente (data già una persona inserita), restituendone l'id
+
+* `public int insertUtente(Utente nuovoUtente) throws StarcupException`
+Inserisce l'utente (creando anche una nuova persona) restituisce l'id creato
+
+* `public void updateUtenteFototessera(int idutente) throws StarcupException`
+Modifica la foto tessera dell'utente (usare il metodo di Persona)
+
+* `public void updateUtenteDocumento(int idutente) throws StarcupException`
+Modifica la foto documento dell'utente (usare il metodo di Persona)
+
+
