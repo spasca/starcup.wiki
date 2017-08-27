@@ -207,3 +207,56 @@ Modifica il campo amministratore dell'utente (usare il metodo di Persona)
 
 * `public void updateUtenteDocumento(int idutente) throws StarcupException`
 Modifica la foto documento dell'utente (usare il metodo di Persona)
+
+
+# Databean.Pagamento
+
+Metodi:
+
+* `public Pagamento getPagamento(int idpagamento) throws StarcupException`
+Restituisce un pagamento
+
+* `public List<Pagamento> getPagamenti() throws StarcupException`
+Restituisce tutti i pagamenti registrati nel sistema
+
+* `public List<Pagamento> getSquadraPagamenti(int idsquadra) throws StarcupException`
+Restituisce i pagamenti di una certa squadra
+
+* `public void deletePagamento(int idpagamento) throws StarcupException`
+Cancella un pagamento 
+
+* `public void updatePagamento (Pagamento aggPagamento) throws StarcupException`
+Aggiorna un certo pagamento
+
+* `public int insertPagamento(Pagamento nuovoPagamento) throws StarcupException`
+Inserisce un pagamento restituisce l'id creato
+
+
+# Databean.Goal
+
+Metodi:
+
+* `public Goal getGoal(int idgoal) throws StarcupException`
+Restituisce un goal
+
+* `public List<Goal> getGoals() throws StarcupException`
+Restituisce tutti i goal registrati nel sistema
+
+* `public List<Goal> getSquadraGoal(int idsquadra) throws StarcupException`
+Restituisce tutti i goal di una certa squadra
+
+* `public List<Goal> getGiocatoreGoal(int idruoloinsquadra) throws StarcupException`
+Restituisce tutti i goal di un certo giocatore (anche i rigori)
+
+* `public List<Goal> getGiocatorePunteggio(int idruoloinsquadra) throws StarcupException`
+Restituisce tutti i goal di un certo giocatore (tranne i rigori)
+
+* `public void deleteGoal(int idgoal) throws StarcupException`
+Cancella un goal 
+
+* `public void updateGoal (Goal aggGoal) throws StarcupException`
+Aggiorna un certo goal 
+
+* `public int insertGoal(Goal nuovoGoal) throws StarcupException`
+Inserisce un goal, restituisce l'id creato
+
