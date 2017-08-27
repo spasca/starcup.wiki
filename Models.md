@@ -246,6 +246,15 @@ CREATE TABLE IF NOT EXISTS `mydb`.`Posizione` (
 ENGINE = InnoDB;
 
 
+## Modello Girone
+
+Questo model non esiste nel db, ma serve per lo scambio dei dati
+
+Girone:
+* Torneo `torneo`: il torneo a cui fa riferimento il girone
+* char `girone`: il totale del punteggio per quel girone in quel torneo
+
+
 # Ruolo
 
 I possibili ruoli di una persona: Allenatore, Giocatore, Referente
