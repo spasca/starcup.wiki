@@ -259,6 +259,9 @@ Restituisce tutti i goal di una certa squadra
 * `public List<Goal> getGiocatoreGoal(int idruoloinsquadra) throws StarcupException`
 Restituisce tutti i goal di un certo giocatore (anche i rigori)
 
+* `public ??? List<Giocatore, int> ??? getClassificaMarcatori(int idTorneo) throws StarcupException`
+Restituisce la classifica marcatori per un certo torneo (se idtorneo = 0, restituisce la classifica marcatori totale)
+
 * `public List<Goal> getGiocatorePunteggio(int idruoloinsquadra) throws StarcupException`
 Restituisce tutti i goal di un certo giocatore (tranne i rigori)
 
@@ -315,9 +318,8 @@ Aggiorna una certa squadra
 * `public Squadra insertSquadra(Squadra nuovaSquadra) throws StarcupException`
 Inserisce una squadra, restituendo la squadra con l'id creato
 
-
-
-
+* `public PDFFile getModuloSquadra(int idsquadra) throws StarcupException`
+Restituisce il modulo PDF per una certa squadra
 
 
 # Databean.Gruppo
@@ -386,6 +388,11 @@ Aggiorna una certa partita
 * `public Partita insertPartita(Partita nuovaPartita) throws StarcupException`
 Inserisce una partita, restituendo la partita con l'id creato
 
+* `public void hideTorneoGironePartite(int idtorneo, char girone) throws StarcupException`
+Mette come nascoste le partite di un certo girone in un certo torneo
+
+* `public void showTorneoGironePartite(int idtorneo, char girone) throws StarcupException`
+Mette come visualizzate le partite di un certo girone in un certo torneo
 
 
 
@@ -431,5 +438,7 @@ Aggiorna un certo torneo
 * `public Torneo insertTorneo(Torneo nuovoTorneo) throws StarcupException`
 Inserisce un torneo, restituendo il torneo con l'id creato
 
+* `public List<Girone> getTorneoGironi(int idtorneo) throws StarcupException`
+Restituisce tutti i gironi di un certo torneo registrati nel sistema (i gironi sono registrati quando esiste una posizione per quel torneo con una certa lettera)
 
 
