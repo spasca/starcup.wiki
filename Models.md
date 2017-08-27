@@ -313,8 +313,24 @@ CREATE TABLE IF NOT EXISTS `mydb`.`Goal` (
 ENGINE = InnoDB;
 
 
+## Modello Punteggio e Classifica
 
+Per visualizzare le classifiche e il singolo punteggio di una certa squadra in un girone del torneo,
 
+### Modello Punteggio:
+* Squadra `squadra`: la squadra a cui fa riferimento il punteggio
+* int `totalePunti`: il totale del punteggio per quel girone in quel torneo
+* int `partiteGiocate`: il totale delle partite giocate per quel girone in quel torneo
+* int `differenzaReti`: il totale delle partite giocate per quel girone in quel torneo
+* int `goalFatti`: il totale delle partite giocate per quel girone in quel torneo
+* int `goalSubiti`: il totale delle partite giocate per quel girone in quel torneo
+
+### Modello Classifica
+
+Raccoglie la classifica di un certo girone di un certo torneo
+* Torneo `torneo`: il torneo di riferimento del punteggio
+* char `girone`: il girone di riferimento del punteggio
+* List<Punteggio>: i punteggi di tutte le squadre nel girone (anche quelle a 0 partite fatte)
 
 
 
