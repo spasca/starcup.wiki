@@ -29,6 +29,10 @@ Questa tabella contiene i dati anagrafici di tutte le persone del DB.
 + Documento: (varchar(45)) è l'URL del file della foto del documento sul FILE SERVER Starcup
 + Telefono: (varchar(45))
 
+## Giocatore, Allenatore, Referente, Arbitro, Utente
+
+Tutti questi nel titolo sono modelli che non rispecchiano una sola entità, ma sono VISTE, che estendono la tabella Persona con altri dati da RuoloInSquadra, Arbitro o Utente.
+
 # Arbitro
 
 CREATE TABLE IF NOT EXISTS `starcup2018`.`Arbitro` (
