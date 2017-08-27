@@ -202,4 +202,8 @@ Modifica la foto tessera dell'utente (usare il metodo di Persona)
 * `public void updateUtenteDocumento(int idutente) throws StarcupException`
 Modifica la foto documento dell'utente (usare il metodo di Persona)
 
+* `public void updateUtenteAmministratore (int idutente, boolean isadmin) throws StarcupException`
+Modifica il campo amministratore dell'utente (usare il metodo di Persona)
 
+* `public void updateUtenteDocumento(int idutente) throws StarcupException`
+Modifica la foto documento dell'utente (usare il metodo di Persona)
