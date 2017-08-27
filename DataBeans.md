@@ -26,8 +26,8 @@ Cancella tutte le persone (allenatori, referente, giocatori, MA NON L'utente) le
 * `public void updatePersona(Persona pers) throws StarcupException`
 Aggiorna una certa persona 
 
-* `public int insertPersona(Persona) throws StarcupException`
-Inserisce una nuova persona , restituendone il codice
+* `public Persona insertPersona(Persona) throws StarcupException`
+Inserisce una nuova persona , restituendo la persona con l'id creato
 
 * `public void updatePersonaFototessera(int idpersona) throws StarcupException`
 Modifica la foto tessera di una persona
@@ -60,11 +60,11 @@ Cancella tutti gli allenatori di una squadra (non cancellando la sua entry in Pe
 * `public void updateAllenatore(Allenatore nuovoAllenatore) throws StarcupException`
 Aggiorna un certo allenatore 
 
-* `public int insertSquadraAllenatoreByPersona(int idpersona, int idsquadra) throws StarcupException`
-Inserisce un certo allenatore (data già una persona inserita) restituendone il codice
+* `public Allenatore insertSquadraAllenatoreByPersona(int idpersona, int idsquadra) throws StarcupException`
+Inserisce un certo allenatore (data già una persona inserita) restituendo l'allenatore con l'id creato
 
-* `public int insertSquadraAllenatore(Allenatore nuovoAllenatore, int idsquadra) throws StarcupException`
-Inserisce un certo allenatore (creando anche una nuova persona) restituendone il codice
+* `public Allenatore insertSquadraAllenatore(Allenatore nuovoAllenatore, int idsquadra) throws StarcupException`
+Inserisce un certo allenatore (creando anche una nuova persona) restituendo l'allenatore con l'id creato
 
 * `public void updateAllenatoreFototessera(int idruoloinsquadra) throws StarcupException`
 Modifica la foto tessera di un certo allenatore (usare il metodo di Persona)
@@ -95,11 +95,11 @@ Cancella tutti i giocatori di una squadra (non cancellando le loro entry in Pers
 * `public void updateGiocatore(Giocatore aggGiocatore) throws StarcupException`
 Aggiorna un certo giocatore
 
-* `public int insertSquadraGiocatoreByPersona(int idpersona, int idsquadra) throws StarcupException`
-Inserisce un certo giocatore (data già una persona inserita), restituendone l'id
+* `public Giocatore insertSquadraGiocatoreByPersona(int idpersona, int idsquadra) throws StarcupException`
+Inserisce un certo giocatore (data già una persona inserita), restituendo il giocatore con l'id creato
 
-* `public int insertSquadraGiocatore(Giocatore nuovoGiocatore, int idsquadra) throws StarcupException`
-Inserisce un certo giocatore (creando anche una nuova persona) restituisce l'id creato
+* `public Giocatore insertSquadraGiocatore(Giocatore nuovoGiocatore, int idsquadra) throws StarcupException`
+Inserisce un certo giocatore (creando anche una nuova persona) restituendo il giocatore con l'id creato
 
 * `public void updateGiocatoreFototessera(int idruoloinsquadra) throws StarcupException`
 Modifica la foto tessera di un certo giocatore (usare il metodo di Persona)
@@ -131,11 +131,11 @@ Cancella il referente data la squadra (non cancellando la sua entry in Persona)
 * `public void updateReferente(Referente aggReferente) throws StarcupException`
 Aggiorna un certo referente
 
-* `public int insertSquadraReferenteByPersona(int idpersona, int idsquadra) throws StarcupException`
-Inserisce il referente (data già una persona inserita), restituendone l'id
+* `public Referente insertSquadraReferenteByPersona(int idpersona, int idsquadra) throws StarcupException`
+Inserisce il referente (data già una persona inserita), restituendo il referente con l'id creato
 
-* `public int insertSquadraReferente(Referente nuovoReferente, int idsquadra) throws StarcupException`
-Inserisce il referente (creando anche una nuova persona) restituisce l'id creato
+* `public Referente insertSquadraReferente(Referente nuovoReferente, int idsquadra) throws StarcupException`
+Inserisce il referente (creando anche una nuova persona) restituendo il refenrente con l'id creato
 
 * `public void updateReferenteFototessera(int idruoloinsquadra) throws StarcupException`
 Modifica la foto tessera del referente (usare il metodo di Persona)
@@ -161,11 +161,11 @@ Cancella un certo arbitro (non cancellando la sua entry in Persona)
 * `public void updateArbitro(Arbitro aggArbitro) throws StarcupException`
 Aggiorna un certo arbitro
 
-* `public int insertArbitroByPersona(int idpersona) throws StarcupException`
-Inserisce l'arbitro (data già una persona inserita), restituendone l'id
+* `public Arbitro insertArbitroByPersona(int idpersona) throws StarcupException`
+Inserisce l'arbitro (data già una persona inserita), restituendo l'arbitro con l'id creato
 
-* `public int insertArbitro(Arbitro nuovoArbitro) throws StarcupException`
-Inserisce l'arbitro (creando anche una nuova persona) restituisce l'id creato
+* `public Arbitro insertArbitro(Arbitro nuovoArbitro) throws StarcupException`
+Inserisce l'arbitro (creando anche una nuova persona) restituendo l'arbitro con l'id creato
 
 * `public void updateArbitroFototessera(int idarbitro) throws StarcupException`
 Modifica la foto tessera dell'arbitro (usare il metodo di Persona)
@@ -184,17 +184,20 @@ Restituisce un utente
 * `public List<Utente> getUtenti() throws StarcupException`
 Restituisce tutti gli utenti registrati nel sistema
 
+* `public Utente getSquadraUtente(int idsquadra) throws StarcupException`
+Restituisce l'utente che ha creato la squadra
+
 * `public void deleteUtente(int idutente) throws StarcupException`
 Cancella un certo utente (non cancellando la sua entry in Persona)
 
 * `public void updateUtente(Utente aggUtente) throws StarcupException`
 Aggiorna un certo utente
 
-* `public int insertUtenteByPersona(int idpersona) throws StarcupException`
-Inserisce un utente (data già una persona inserita), restituendone l'id
+* `public Utente insertUtenteByPersona(int idpersona) throws StarcupException`
+Inserisce un utente (data già una persona inserita), restituendo l'utente con l'id creato
 
-* `public int insertUtente(Utente nuovoUtente) throws StarcupException`
-Inserisce l'utente (creando anche una nuova persona) restituisce l'id creato
+* `public Utente insertUtente(Utente nuovoUtente) throws StarcupException`
+Inserisce l'utente (creando anche una nuova persona) restituendo l'utente con l'id creato
 
 * `public void updateUtenteFototessera(int idutente) throws StarcupException`
 Modifica la foto tessera dell'utente (usare il metodo di Persona)
@@ -205,8 +208,8 @@ Modifica la foto documento dell'utente (usare il metodo di Persona)
 * `public void updateUtenteAmministratore (int idutente, boolean isadmin) throws StarcupException`
 Modifica il campo amministratore dell'utente (usare il metodo di Persona)
 
-* `public void updateUtenteDocumento(int idutente) throws StarcupException`
-Modifica la foto documento dell'utente (usare il metodo di Persona)
+* `public void updateUtenteApprovato(int idutente, boolean isapprovato) throws StarcupException`
+Modifica lo stato di approvazione dell'utente (usare il metodo di Persona)
 
 
 # Databean.Pagamento
@@ -228,8 +231,16 @@ Cancella un pagamento
 * `public void updatePagamento (Pagamento aggPagamento) throws StarcupException`
 Aggiorna un certo pagamento
 
-* `public int insertPagamento(Pagamento nuovoPagamento) throws StarcupException`
-Inserisce un pagamento restituisce l'id creato
+* `public Pagamento insertPagamento(Pagamento nuovoPagamento) throws StarcupException`
+Inserisce un pagamento restituendo il pagamento con l'id creato
+
+* `public float getSquadraSpesaTotale(int idsquadra) throws StarcupException`
+Restituisce la spesa da sostenere, in euro, per una certa squadra, calcolato secondo la formula
+15€ + 10 a giocatore
+
+* `public float getSquadraPagamentiTotale(int idsquadra) throws StarcupException`
+Restituisce in euro, per una certa squadra, il totale dei pagamenti fatti finora.
+
 
 
 # Databean.Goal
@@ -257,6 +268,114 @@ Cancella un goal
 * `public void updateGoal (Goal aggGoal) throws StarcupException`
 Aggiorna un certo goal 
 
-* `public int insertGoal(Goal nuovoGoal) throws StarcupException`
-Inserisce un goal, restituisce l'id creato
+* `public Goal insertGoal(Goal nuovoGoal) throws StarcupException`
+Inserisce un goal, restituendo il goal con l'id creato
+
+
+
+
+# Databean.Squadra
+
+Metodi:
+
+* `public Squadra getSquadra(int idsquadra) throws StarcupException`
+Restituisce una squadra
+
+* `public List<Squadra> getSquadre() throws StarcupException`
+Restituisce tutte le squadre registrate nel sistema
+
+* `public List<Squadra> getGruppoSquadre(int idgruppo) throws StarcupException`
+Restituisce tutte le squadre di una certo gruppo
+
+* `public List<Squadra> getSessoSquadre(boolean maschile) throws StarcupException`
+Restituisce tutte le squadre di un certo sesso
+
+* `public List<Squadre> getUtenteSquadre(int idutente) throws StarcupException`
+Restituisce tutte le squadre di un certo utente
+
+* `public void deleteSquadra(int idsquadra) throws StarcupException`
+Cancella una squadra: a cascata deve cancellare i ruoli relativi assegnati (Giocatori, Referente, Allenatori) solo il ruolo
+
+* `public void updateSquadra (Squadra aggSquadra) throws StarcupException`
+Aggiorna una certa squadra 
+
+* `public Squadra insertSquadra(Squadra nuovaSquadra) throws StarcupException`
+Inserisce una squadra, restituendo la squadra con l'id creato
+
+
+
+
+
+
+# Databean.Gruppo
+
+Metodi:
+
+* `public Gruppo getGruppo(int idgruppo) throws StarcupException`
+Restituisce un gruppo
+
+* `public List<Gruppo> getGruppi() throws StarcupException`
+Restituisce tutte i gruppi registrati nel sistema
+
+
+* `public void deleteGruppo(int idgruppo) throws StarcupException`
+Cancella un gruppo (a cascata dal DB verranno messi a NULL ??? --> controlla)
+
+* `public void updateGruppo (Gruppo aggGruppo) throws StarcupException`
+Aggiorna un certo gruppo 
+
+* `public Gruppo insertGruppo(Gruppo nuovoGruppo) throws StarcupException`
+Inserisce un gruppo, restituendo il gruppo con l'id creato
+
+
+
+
+
+
+
+# Databean.Partita
+
+Metodi:
+
+* `public Partita getPartita (int idpartita) throws StarcupException`
+Restituisce una partita
+
+* `public List<Partita> getPartite() throws StarcupException`
+Restituisce tutte le partite registrate nel sistema
+
+* `public List<Partita> getSquadraPartite(int idsquadra) throws StarcupException`
+Restituisce tutte le partite di una certa squadra
+
+* `public List<Partita> getCriteriaPartite(int idcampo, int idarbitro, int idsquadraA, int idsquadraB, int stato, int idtorneo, int posizione, Date dataA, Date dataB, Time oraA, Time oraB, Boolean nascosta) throws StarcupException`
+Restituisce tutte le partite che seguono un certo criterio (se il criterio è 0 o NULL non è selezionato):
+    * `idcampo`: se diverso da 0, seleziona le partite su un certo campo
+    * `idarbitro`: se diverso da 0, seleziona le partite arbitrate da lui
+    * `idsquadraA`: se diverso da 0, seleziona le partite di una certa squadra (sia sq1 che sq2)
+    * `idsquadraB`: se diverso da 0, seleziona le partite tra squadraA e squadraB (non importa l'ordine)
+    * `stato`: se diverso da 0, seleziona le partite in un certo stato
+    * `idtorneo`: se diverso da 0, seleziona le partite di un certo torneo
+    * `posizione`: se diverso da 0 e idtorneo è diverso da 0, seleziona le partite di un certo girone/posizione nel torneo
+    * `dateA`: se diverso da NULL, seleziona le partite da una certa data
+    * `dateB`: se diverso da NULL, seleziona le partite entro un certa data (per selezionare la partita in una sola data mettere la stessa in A e B
+    * `timeA`: se diverso da NULL, seleziona le partite da una certa ora (del giorno corrente se dateA e dateB sono NULL)
+    * `timeA`: se diverso da NULL, seleziona le partite entro una certa ora (del giorno corrente se dateA e dateB sono NULL)
+    * `nascosta`: se diverso da NULL, seleziona le partite in quello stato
+
+
+
+
+
+* `public void swapSquadrePartita(int idpartita) throws StarcupException`
+Scambia l'ordine delle due squadra di una partita 
+
+* `public void deletePartita(int idpartita) throws StarcupException`
+Cancella una partita: a cascata deve cancellare i goal relativi assegnati 
+
+* `public void updatePartita (Partita aggPartita) throws StarcupException`
+Aggiorna una certa partita
+
+* `public Partita insertPartita(Partita nuovaPartita) throws StarcupException`
+Inserisce una partita, restituendo la partita con l'id creato
+
+
 
