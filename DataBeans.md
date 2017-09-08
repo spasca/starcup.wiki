@@ -3,6 +3,8 @@ Costituiscono le fondamenta con i quali vengono poi definite le risorse REST.
 
 Tutti queste classi definiscono TUTTI METODI STATICI e VARIABILI STATICHE per le query.
 
+TUTTI I METODI UPDATE E DELETE DEVONORESTITUIRE TRUE O FALSE
+
 
 # Databean.Persona
 
